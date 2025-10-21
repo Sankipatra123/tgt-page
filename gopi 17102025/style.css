@@ -1,0 +1,245 @@
+{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  color: #333;
+  background-color: #fdfdfd;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: #efeafc;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo-button {
+  background-color: violet;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.logo-button:hover {
+  background-color: #a25cc4;
+}
+
+.navbar a {
+  margin-left: 25px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+.navbar a:hover {
+  color: #5a2d82;
+}
+
+/* Hero Section */
+
+.hero {
+  height: 100vh;
+  background: url("https://i.ibb.co/hxRZNw2b/Screenshot-2025-10-14-141809.png") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  padding-top: 100px;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  text-align: center;
+}
+
+/* ===== FIXED HEADING (Single Line + Animation) ===== */
+.animated-text {
+  font-size: 3em;
+  font-weight: 700;
+  background: linear-gradient(90deg, #f6b3f0, #ffffff, #b980e4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  white-space: nowrap;
+  text-align: center;
+  overflow: hidden;
+  animation: slideText 10s linear infinite, colorShift 6s infinite alternate ease-in-out;
+}
+
+@keyframes slideText {
+  0% { transform: translateX(-30px); opacity: 0.8; }
+  50% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(30px); opacity: 0.8; }
+}
+
+@keyframes colorShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+.sub-text {
+  font-size: 1.2em;
+  margin-top: 15px;
+  color: #fdfdfd;
+  animation: fadeInUp 2s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== FIXED BUTTONS ===== */
+.hero-buttons {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.hero-btn {
+  text-decoration: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-size: 16px;
+}
+
+/* Explore Button */
+.hero-btn.explore {
+  background: linear-gradient(90deg, #7e22ce, #a855f7);
+  color: #fff;
+  border: 2px solid white;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+}
+
+.hero-btn.explore:hover {
+  transform: scale(1.08);
+  background: rgba(255, 255, 255, 0.2)
+}
+
+/* Contact Button */
+.hero-btn.contact {
+  background: linear-gradient(90deg, #7e22ce, #a855f7);;
+  color: #fff;
+  border: 2px solid white;
+}
+
+.hero-btn.contact:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.08);
+}
+
+/* Other sections remain same */
+.section { padding: 100px 10%; text-align: center; }
+.section h2 { color: #5a2d82; margin-bottom: 20px; }
+
+/* ===== LOGIN POPUP WITH VIOLET GLASS EFFECT + CLOSE BUTTON ===== */
+.login-popup {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  inset: 0;
+  background: rgba(90, 45, 130, 0.4);
+  backdrop-filter: blur(10px);
+  z-index: 3000;
+}
+
+.login-box {
+  position: relative;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #d5b0f3;
+  padding: 25px 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(90, 45, 130, 0.3);
+  width: 320px;
+  text-align: center;
+}
+
+.login-box h2 {
+  color: #5a2d82;
+  margin-bottom: 15px;
+}
+
+.login-box input,
+.login-box select {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.login-box button {
+  background-color: #5a2d82;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  margin-top: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.login-box button:hover {
+  background-color: #7a42a2;
+}
+
+/* Close Button inside login */
+.login-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 22px;
+  color: #5a2d82;
+  cursor: pointer;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.login-close:hover {
+  color: #a25cc4;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .products, .collections {
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero h1 {
+    font-size: 2em;
+  }
+}
